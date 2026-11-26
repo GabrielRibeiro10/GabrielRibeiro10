@@ -461,7 +461,7 @@ async function projetos() {
     img: 'maria-festinha.webp', altImg: 4191 * 520 / 560,
   });
   await projetoPequeno({
-    arq: 'projeto-portfolio', num: '03', titulo: 'Este portfólio', rotulo: 'portfolio-gabriel-b.vercel.app',
+    arq: 'projeto-portfolio', num: '03', titulo: 'Este portfólio', rotulo: 'gabrielribeiroweb.com.br',
     desc: ['Hero animado com GSAP, crachá 3D em Three.js', 'e notebooks que mostram os sites rodando.'],
     tec: 'HTML · CSS · JavaScript · GSAP · Three.js · Lenis',
     css: `.zoom{transform-box:fill-box;transform-origin:center;animation:zoom 16s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.07)}}`,

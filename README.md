@@ -1,9 +1,9 @@
 <p>
-  <a href="https://portfolio-gabriel-b.vercel.app"><img src="assets/cabecalho.svg" width="100%" alt="Gabriel Ribeiro, desenvolvedor web full stack. Sites que vendem. Sistemas que funcionam."></a>
+  <a href="https://gabrielribeiroweb.com.br"><img src="assets/cabecalho.svg" width="100%" alt="Gabriel Ribeiro, desenvolvedor web full stack. Sites que vendem. Sistemas que funcionam."></a>
 </p>
 
 <p align="center">
-  <a href="https://portfolio-gabriel-b.vercel.app"><img src="assets/botao-portfolio.svg" height="52" alt="Ver portfólio"></a>
+  <a href="https://gabrielribeiroweb.com.br"><img src="assets/botao-portfolio.svg" height="52" alt="Ver portfólio"></a>
   &nbsp;
   <a href="https://wa.me/5512991145851"><img src="assets/botao-whatsapp.svg" height="52" alt="Chamar no WhatsApp"></a>
 </p>
@@ -37,8 +37,8 @@ Sou **Gabriel Ribeiro**, desenvolvedor web full stack em Ilhabela (SP). Crio **s
 </p>
 
 <p align="center">
-  <a href="https://portfolio-gabriel-b.vercel.app"><img src="assets/projeto-portfolio.svg" width="49%" alt="Projeto 03: este portfólio, com hero animado em GSAP, crachá 3D em Three.js e notebooks que mostram os sites rodando."></a>
-  <a href="https://github.com/GabrielRibeiro10/Dashboard-GABRIEL"><img src="assets/projeto-dashboard.svg" width="49%" alt="Projeto 04: dashboard de gestão com clientes, funil de vendas, propostas, projetos e financeiro, com login seguro. Feito com React, TypeScript, Express, libSQL e Recharts."></a>
+  <a href="https://gabrielribeiroweb.com.br"><img src="assets/projeto-portfolio.svg" width="49%" alt="Projeto 03: este portfólio, com hero animado em GSAP, crachá 3D em Three.js e notebooks que mostram os sites rodando."></a>
+  <img src="assets/projeto-dashboard.svg" width="49%" alt="Projeto 04: dashboard de gestão com clientes, funil de vendas, propostas, projetos e financeiro, com login seguro. Feito com React, TypeScript, Express, libSQL e Recharts.">
 </p>
 
 <br>
@@ -70,5 +70,5 @@ Sou **Gabriel Ribeiro**, desenvolvedor web full stack em Ilhabela (SP). Crio **s
 </p>
 
 <p align="center">
-  <sub>Ilhabela, SP · Brasil — as artes deste perfil são SVGs animados gerados por <a href="build/gerar.mjs"><code>build/gerar.mjs</code></a>, com a paleta, a fonte e a marca do <a href="https://portfolio-gabriel-b.vercel.app">portfólio</a>.</sub>
+  <sub>Ilhabela, SP · Brasil — as artes deste perfil são SVGs animados gerados por <a href="build/gerar.mjs"><code>build/gerar.mjs</code></a>, com a paleta, a fonte e a marca do <a href="https://gabrielribeiroweb.com.br">portfólio</a>.</sub>
 </p>
