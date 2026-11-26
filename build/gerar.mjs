@@ -186,9 +186,9 @@ async function cabecalho() {
   const W = 1200, H = 460;
   const dg = digitacao({
     x: 96, y: 366, tam: 22, cor: C.pessego100, corCursor: C.laranja2, d0: 1.7,
-    frases: ['lojas virtuais que vendem', 'sites institucionais sob medida', 'sistemas com painel e banco de dados', 'automações com IA que poupam horas', 'animações com GSAP e Three.js'],
+    frases: ['lojas virtuais que vendem', 'landing pages para cada negócio', 'sistemas com painel e banco de dados', 'automações com IA que poupam horas', 'pagamento online com cartão'],
   });
-  const pilula = 'Sites  •  Lojas virtuais  •  Sistemas  •  IA';
+  const pilula = 'Sites  •  Landing pages  •  Lojas virtuais  •  Sistemas  •  IA';
   const wPil = Math.round(largura(pilula, 16) + 36);
   const status = 'Disponível para novos projetos';
   const wStatus = Math.round(largura(status, 16) + 62);
@@ -275,9 +275,10 @@ async function botoes() {
 async function titulos() {
   const lista = [
     ['sobre', '01', 'Sobre mim', 'Quem está por trás dos projetos'],
-    ['projetos', '02', 'Projetos', 'Sites no ar, do design ao deploy'],
-    ['stack', '03', 'Stack', 'O que uso nos projetos no ar'],
+    ['projetos', '02', 'Projetos', 'Sites que já estão no ar'],
+    ['segmentos', '03', 'Segmentos', 'Landing pages para cada negócio'],
     ['entrego', '04', 'O que eu entrego', 'Do primeiro esboço ao site no ar'],
+    ['stack', '05', 'Stack', 'O que uso em produção'],
   ];
   const temas = {
     claro: { num: C.ferrugem, nome: C.tinta, linha: '#d8d2cb', sub: '#6b6560' },
@@ -308,15 +309,15 @@ async function sobre() {
     [['kw', 'const'], ['', ' '], ['var', 'gabriel'], ['pun', ' = {']],
     [['', '  '], ['prop', 'cargo'], ['pun', ': '], ['str', '"Desenvolvedor Web Full Stack"'], ['pun', ',']],
     [['', '  '], ['prop', 'base'], ['pun', ': '], ['str', '"Ilhabela, SP · Brasil"'], ['pun', ',']],
-    [['', '  '], ['prop', 'idade'], ['pun', ': '], ['num', '22'], ['pun', ',']],
-    [['', '  '], ['prop', 'entrego'], ['pun', ': ['], ['str', '"sites"'], ['pun', ', '], ['str', '"lojas virtuais"'], ['pun', ',']],
+    [['', '  '], ['prop', 'idade'], ['pun', ': '], ['num', '22'], ['pun', ', '], ['prop', 'sitesNoAr'], ['pun', ': '], ['num', '3'], ['pun', ',']],
+    [['', '  '], ['prop', 'entrego'], ['pun', ': ['], ['str', '"sites"'], ['pun', ', '], ['str', '"landing pages"'], ['pun', ', '], ['str', '"lojas"'], ['pun', ',']],
     [['', '            '], ['str', '"sistemas"'], ['pun', ', '], ['str', '"automações com IA"'], ['pun', '],']],
     [['', '  '], ['prop', 'stack'], ['pun', ': ['], ['str', '"React"'], ['pun', ', '], ['str', '"TypeScript"'], ['pun', ', '], ['str', '"Supabase"'], ['pun', '],']],
     [['', '  '], ['prop', 'lema'], ['pun', ': '], ['str', '"Design que emociona. Código que entrega."'], ['pun', ',']],
     [['', '  '], ['prop', 'status'], ['pun', ': '], ['str', '"disponível para novos projetos"'], ['pun', ',']],
     [['pun', '};']],
     [],
-    [['com', '// tem uma ideia? vamos tirar do papel.']],
+    [['com', '// site bonito que não traz cliente é só enfeite.']],
     [['var', 'gabriel'], ['pun', '.'], ['fn', 'criar'], ['pun', '('], ['str', '"o seu próximo projeto"'], ['pun', ');']],
   ];
   const cores = { kw: C.laranja2, var: C.pessego50, prop: C.pessego, str: '#b9e39d', num: '#ffd479', pun: '#b08f7f', fn: '#8fc8ff', com: '#8d6b5b', '': '#fff' };
@@ -501,15 +502,70 @@ async function projetos() {
   });
 }
 
+// landing pages por segmento (os mesmos conceitos da seção Segmentos do portfólio; marcas fictícias)
+async function segmentos() {
+  const lista = [
+    ['law', 'Advocacia', 'Almeida & Rocha', ['Passar confiança e autoridade', 'antes do primeiro contato.']],
+    ['beauty', 'Estética', 'Atelier Bela', ['Despertar desejo e levar à', 'avaliação agendada.']],
+    ['odonto', 'Odontologia', 'lumi.', ['Tratamentos claros e horário', 'marcado em um toque.']],
+    ['imob', 'Imobiliária', 'casa norte', ['Imóveis em fotos grandes e o', 'visitante direto ao corretor.']],
+    ['personal', 'Personal', 'MOVE /', ['Mostrar método e resultado e', 'transformar visita em aluno.']],
+    ['nutri', 'Nutricionista', 'clara nutri', ['Leveza e cuidado para encher', 'a agenda de consultas.']],
+    ['food', 'Restaurantes', 'Brasa & Co.', ['Abrir o apetite e levar ao', 'pedido: cardápio e horários.']],
+    ['confeit', 'Confeitaria', 'Doce Ateliê', ['Dar água na boca e facilitar', 'a encomenda no WhatsApp.']],
+  ];
+  const W = 1200, x0 = 60, cw = 258, gap = 16, ch = 270, fh = 168, y0 = 176;
+  const H = y0 + 2 * ch + gap + 86;
+  let defs = '', corpo = '';
+  for (const [i, [img, nome, marcaF, desc]] of lista.entries()) {
+    const x = x0 + (i % 4) * (cw + gap), y = y0 + Math.floor(i / 4) * (ch + gap);
+    defs += `<clipPath id="f${i}"><rect x="${x}" y="${y}" width="${cw}" height="${fh}" rx="16"/></clipPath>`;
+    const wM = Math.round(largura(marcaF, 13, 600) + 26);
+    corpo += `<g class="sobe" style="--d:${(.2 + i * .08).toFixed(2)}s">` +
+      `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="16" fill="#1d0d06" stroke="${C.pessego}" stroke-opacity=".12"/>` +
+      `<g clip-path="url(#f${i})"><image class="zoom" href="${await imagem('segmentos/' + img + '.webp')}" x="${x}" y="${y + fh / 2 - cw / 2}" width="${cw}" height="${cw}"/>` +
+      `<rect x="${x}" y="${y}" width="${cw}" height="${fh}" fill="url(#vela)"/></g>` +
+      `<rect x="${x + 12}" y="${y + 12}" width="${wM}" height="26" rx="13" fill="#120804" fill-opacity=".72" stroke="#fff" stroke-opacity=".14"/>` +
+      `<text x="${x + 12 + wM / 2}" y="${y + 29.5}" font-size="13" font-weight="600" text-anchor="middle" fill="#fff">${esc(marcaF)}</text>` +
+      `<text class="mono" x="${x + 18}" y="${y + fh + 36}" font-size="14" font-weight="500" fill="${C.laranja2}">0${i + 1}</text>` +
+      `<text x="${x + 46}" y="${y + fh + 37}" font-size="21" font-weight="600" letter-spacing="-.3" fill="#fff">${esc(nome)}</text>` +
+      desc.map((l, k) => `<text x="${x + 18}" y="${y + fh + 68 + k * 21}" font-size="14.5" fill="${C.pessego100}" fill-opacity=".72">${esc(l)}</text>`).join('') +
+      `</g>`;
+  }
+  const extras = 'E não para por aí: pet shop, salão, barbearia, psicologia, fotografia, arquitetura, eventos e muito mais.';
+  await arte('segmentos', {
+    w: W, h: H,
+    titulo: 'Segmentos: landing pages para cada negócio. Cada negócio pede uma página diferente. Conceitos com marcas fictícias: 01 Advocacia, passar confiança e autoridade; 02 Estética, despertar desejo e levar à avaliação; 03 Odontologia, tratamentos claros e horário marcado; 04 Imobiliária, imóveis em fotos grandes e contato com o corretor; 05 Personal, método, resultado e aula experimental; 06 Nutricionista, leveza e agenda cheia; 07 Restaurantes, cardápio, horários e pedido; 08 Confeitaria, encomenda pelo WhatsApp. ' + extras,
+    css: `.zoom{transform-box:fill-box;transform-origin:center;animation:zoom 18s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.08)}}`,
+    defs:
+      `<clipPath id="cartao"><rect width="${W}" height="${H}" rx="28"/></clipPath>` +
+      `<linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.brasa950}"/><stop offset="1" stop-color="#2a1107"/></linearGradient>` +
+      `<linearGradient id="vela" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120804" stop-opacity=".35"/><stop offset=".45" stop-color="#120804" stop-opacity="0"/><stop offset="1" stop-color="#1d0d06" stop-opacity=".85"/></linearGradient>` +
+      `<radialGradient id="holofote"><stop offset="0" stop-color="${C.laranja}" stop-opacity=".26"/><stop offset="1" stop-color="${C.laranja}" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="destaque" gradientUnits="userSpaceOnUse" x1="560" y1="0" x2="760" y2="0"><stop offset="0" stop-color="${C.pessego}"/><stop offset="1" stop-color="${C.laranja2}"/></linearGradient>` +
+      pontos('pontos', C.pessego, .06) + defs,
+    corpo:
+      `<g clip-path="url(#cartao)"><rect width="${W}" height="${H}" fill="url(#fundo)"/><rect width="${W}" height="${H}" fill="url(#pontos)"/>` +
+      `<circle cx="980" cy="60" r="420" fill="url(#holofote)"/></g>` +
+      `<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="27.25" fill="none" stroke="${C.pessego}" stroke-opacity=".1" stroke-width="1.5"/>` +
+      `<g class="sobe" style="--d:.05s"><text x="62" y="66" font-size="15" font-weight="600" letter-spacing="3.2" fill="${C.laranja2}">LANDING PAGES · 8 SEGMENTOS</text>` +
+      `<text x="60" y="126" font-size="44" font-weight="600" letter-spacing="-1.2" fill="#fff">Cada negócio pede uma <tspan fill="url(#destaque)">página</tspan> diferente.</text>` +
+      `<text x="${W - 60}" y="66" font-size="15" font-weight="500" text-anchor="end" fill="${C.pessego}" fill-opacity=".55">Conceitos com marcas fictícias</text></g>` +
+      corpo +
+      `<g class="surge" style="--d:1s"><circle cx="70" cy="${H - 44}" r="4" fill="${C.laranja2}"/>` +
+      `<text x="86" y="${H - 38}" font-size="16.5" font-weight="500" fill="${C.pessego100}" fill-opacity=".8">${esc(extras)}</text></g>`,
+  });
+}
+
 // só o que está de fato nos projetos (PH Sports, Maria Festinha, portfólio e dashboard)
 async function stack() {
   const linhas = [
     ['Linguagens', 'a base de tudo', ['typescript', 'javascript', 'html5', 'css', 'sql']],
-    ['Frontend', 'interfaces e lojas', ['react', 'tanstack', 'tailwindcss', 'shadcnui', 'vite', 'recharts']],
+    ['Frontend', 'interfaces e lojas virtuais', ['react', 'tanstack', 'tailwindcss', 'shadcnui', 'vite', 'recharts']],
     ['Animação e 3D', 'movimento e profundidade', ['gsap', 'threedotjs', 'lenis']],
     ['Backend e dados', 'APIs, login e banco', ['nodedotjs', 'express', 'supabase', 'postgresql', 'turso']],
     ['Qualidade e testes', 'código que não quebra', ['vitest', 'testinglibrary', 'zod', 'eslint', 'prettier']],
-    ['Deploy e ferramentas', 'do commit ao ar', ['vercel', 'cloudflare', 'git', 'github', 'bun', 'npm']],
+    ['Deploy e ferramentas', 'do commit ao site no ar', ['vercel', 'cloudflare', 'git', 'github', 'bun', 'npm']],
   ];
   const W = 1200, y0 = 96, passo = 86, H = y0 + linhas.length * passo + 26;
   const xFio = 64, cy = (r) => y0 + r * passo + passo / 2;
@@ -560,41 +616,43 @@ async function stack() {
 
 async function entrego() {
   const itens = [
-    ['Design e', 'experiência', ['Interfaces modernas,', 'animações e experiências', 'interativas.']],
-    ['Desenvolvimento', 'Full Stack', ['Front, back e banco de', 'dados ligados, com', 'funcionalidades reais.']],
-    ['IA e', 'automações', ['Automações que poupam', 'horas e eliminam', 'tarefas repetitivas.']],
-    ['Performance', 'e qualidade', ['Responsivo, acessível,', 'código organizado e', 'carregamento rápido.']],
-    ['Pagamentos', 'online', ['Checkout com cartão,', 'pagamento seguro e', 'pedido na hora.']],
+    ['Design e', 'experiência', ['Interfaces modernas,', 'animações e', 'experiências', 'interativas.']],
+    ['Desenvolvimento', 'Full Stack', ['Front, back e banco', 'de dados ligados,', 'com funcionalidades', 'reais.']],
+    ['IA e', 'automações', ['Automações que', 'poupam horas e', 'eliminam tarefas', 'repetitivas.']],
+    ['Performance', 'e qualidade', ['Responsivo,', 'acessível, código', 'organizado e', 'rápido de abrir.']],
+    ['Pagamentos', 'online', ['Venda direto pelo', 'site: cartão, pagamento', 'seguro e pedido', 'confirmado na hora.']],
+    ['Bônus em', 'todo site', ['Google Meu Negócio', 'configurado e', '2 ajustes grátis', 'depois da entrega.'], true],
   ];
-  const W = 1200, H = 384;
+  const W = 1200, H = 404;
   let corpo = '';
-  itens.forEach(([t1, t2, desc], i) => {
-    const x = 72 + i * 218;
+  itens.forEach(([t1, t2, desc, bonus], i) => {
+    const x = 72 + i * 184;
+    if (bonus) corpo += `<rect class="surge" style="--d:.9s" x="${x - 22}" y="118" width="${W - x - 20}" height="${H - 140}" rx="18" fill="${C.laranja2}" fill-opacity=".07" stroke="${C.laranja2}" stroke-opacity=".28" stroke-dasharray="5 6"/>`;
     corpo += `<circle cx="${x}" cy="86" r="8" fill="${C.brasa900}" stroke="${C.laranja2}" stroke-opacity=".5" stroke-width="2"/>` +
       `<circle class="acende" style="--d:${(i * .55).toFixed(2)}s" cx="${x}" cy="86" r="3.5" fill="${C.laranja2}"/>` +
       `<g class="sobe" style="--d:${(.15 + i * .12).toFixed(2)}s">` +
       `<text x="${x - 3}" y="172" font-size="66" font-weight="700" fill="none" stroke="${C.laranja2}" stroke-width="1.3">0${i + 1}</text>` +
-      `<text x="${x}" y="218" font-size="22" font-weight="600" letter-spacing="-.3" fill="#fff">${t1}</text>` +
-      `<text x="${x}" y="246" font-size="22" font-weight="600" letter-spacing="-.3" fill="#fff">${t2}</text>` +
-      desc.map((l, k) => `<text x="${x}" y="${292 + k * 24}" font-size="16" fill="${C.pessego100}" fill-opacity=".72">${esc(l)}</text>`).join('') + `</g>`;
+      `<text x="${x}" y="218" font-size="21" font-weight="600" letter-spacing="-.4" fill="#fff">${t1}</text>` +
+      `<text x="${x}" y="246" font-size="21" font-weight="600" letter-spacing="-.4" fill="#fff">${t2}</text>` +
+      desc.map((l, k) => `<text x="${x}" y="${292 + k * 23}" font-size="15.5" fill="${C.pessego100}" fill-opacity=".72">${esc(l)}</text>`).join('') + `</g>`;
   });
   await arte('entrego', {
     w: W, h: H,
-    titulo: 'O que eu entrego: 01 design e experiência; 02 desenvolvimento full stack; 03 IA e automações; 04 performance e qualidade; 05 pagamentos online.',
+    titulo: 'O que eu entrego: 01 design e experiência; 02 desenvolvimento full stack; 03 IA e automações; 04 performance e qualidade; 05 pagamentos online; 06 bônus em todo site: Google Meu Negócio configurado e 2 ajustes grátis.',
     css:
       `.corre{stroke-dasharray:12 100;animation:corre 5s cubic-bezier(.5,0,.5,1) infinite}@keyframes corre{from{stroke-dashoffset:12}to{stroke-dashoffset:-100}}` +
       `.acende{transform-box:fill-box;transform-origin:center;animation:acende 2.75s ease-in-out var(--d) infinite both}@keyframes acende{0%,100%{opacity:.25;transform:scale(.7)}30%{opacity:1;transform:scale(1.25)}}`,
     defs:
       `<clipPath id="cartao"><rect width="${W}" height="${H}" rx="28"/></clipPath>` +
       `<linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.brasa950}"/><stop offset="1" stop-color="#2a1107"/></linearGradient>` +
-      `<linearGradient id="fioLuz" gradientUnits="userSpaceOnUse" x1="72" y1="0" x2="1128" y2="0"><stop offset="0" stop-color="${C.pessego}"/><stop offset="1" stop-color="${C.laranja2}"/></linearGradient>` +
+      `<linearGradient id="fioLuz" gradientUnits="userSpaceOnUse" x1="72" y1="0" x2="992" y2="0"><stop offset="0" stop-color="${C.pessego}"/><stop offset="1" stop-color="${C.laranja2}"/></linearGradient>` +
       `<filter id="brilhoFio" x="-5%" y="-400%" width="110%" height="900%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
       pontos('pontos', C.pessego, .06),
     corpo:
       `<g clip-path="url(#cartao)"><rect width="${W}" height="${H}" fill="url(#fundo)"/><rect width="${W}" height="${H}" fill="url(#pontos)"/></g>` +
       `<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="27.25" fill="none" stroke="${C.pessego}" stroke-opacity=".1" stroke-width="1.5"/>` +
-      `<line x1="72" y1="86" x2="1128" y2="86" stroke="${C.pessego}" stroke-opacity=".16" stroke-width="2"/>` +
-      `<line class="corre" pathLength="100" x1="72" y1="86" x2="1128" y2="86" stroke="url(#fioLuz)" stroke-width="3" stroke-linecap="round" filter="url(#brilhoFio)"/>` +
+      `<line x1="72" y1="86" x2="992" y2="86" stroke="${C.pessego}" stroke-opacity=".16" stroke-width="2"/>` +
+      `<line class="corre" pathLength="100" x1="72" y1="86" x2="992" y2="86" stroke="url(#fioLuz)" stroke-width="3" stroke-linecap="round" filter="url(#brilhoFio)"/>` +
       corpo,
   });
 }
@@ -604,7 +662,7 @@ async function chamada() {
   const status = 'Disponível para novos projetos';
   await arte('chamada', {
     w: W, h: H,
-    titulo: 'Tem uma ideia em mente? Vamos transformá-la em uma solução digital. Quero meu site: fale comigo no WhatsApp. Bônus em todo site: Google Meu Negócio configurado e 2 ajustes grátis.',
+    titulo: 'Bora tirar sua ideia do papel? Enquanto você pensa, seu concorrente já está online. Quero meu site: fale comigo no WhatsApp. Orçamento gratuito e resposta rápida. Bônus em todo site: Google Meu Negócio configurado e 2 ajustes grátis.',
     css:
       `.gira{transform-origin:1000px 184px;animation:gira 50s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}` +
       `.respira{animation:respira 5s ease-in-out infinite alternate}@keyframes respira{from{opacity:.55}to{opacity:1}}`,
@@ -620,13 +678,13 @@ async function chamada() {
       `<circle cx="1000" cy="184" r="214" fill="none" stroke="#fff" stroke-opacity=".14"/>` +
       `<g class="respira">${marca({ x: 870, y: 90, s: 5.6, traco: '#fff', espessura: .55, cursor: '#fff', opacidade: .5 })}</g></g>` +
       `<g class="sobe" style="--d:.1s"><text x="64" y="82" font-size="15" font-weight="600" letter-spacing="3.4" fill="#fff" fill-opacity=".72">VAMOS CONVERSAR</text>` +
-      `<text x="62" y="148" font-size="54" font-weight="600" letter-spacing="-1.5" fill="#fff">Tem uma ideia em mente?</text>` +
-      `<text x="64" y="194" font-size="25" font-weight="500" fill="${C.pessego50}" fill-opacity=".92">Vamos transformá-la em uma solução digital.</text></g>` +
+      `<text x="62" y="148" font-size="52" font-weight="600" letter-spacing="-1.5" fill="#fff">Bora tirar sua ideia do papel?</text>` +
+      `<text x="64" y="194" font-size="24" font-weight="500" fill="${C.pessego50}" fill-opacity=".92">Enquanto você pensa, seu concorrente já está online.</text></g>` +
       `<g class="sobe" style="--d:.3s"><rect x="64" y="226" width="234" height="58" rx="29" fill="#fff"/>` +
       `<text x="94" y="262" font-size="19" font-weight="600" fill="${C.brasa950}">Quero meu site</text>` + seta(256, 249, 12, C.laranja, 2.4) +
       `<circle cx="336" cy="255" r="5" fill="#fff"/><circle class="pulso" cx="336" cy="255" r="5" fill="#fff"/>` +
       `<text x="352" y="261" font-size="18" font-weight="500" fill="#fff">${status}</text></g>` +
-      `<g class="surge" style="--d:.6s"><text x="64" y="326" font-size="16" font-weight="500" fill="#fff" fill-opacity=".86">Bônus em todo site: Google Meu Negócio configurado + 2 ajustes grátis.</text></g>`,
+      `<g class="surge" style="--d:.6s"><text x="64" y="326" font-size="16" font-weight="500" fill="#fff" fill-opacity=".86">Orçamento gratuito · resposta rápida · bônus: Google Meu Negócio + 2 ajustes grátis.</text></g>`,
   });
 }
 
@@ -636,6 +694,7 @@ await botoes();
 await titulos();
 await sobre();
 await projetos();
+await segmentos();
 await stack();
 await entrego();
 await chamada();
